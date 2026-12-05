@@ -3,12 +3,8 @@
   "category": "misc",
   "group": "exmachinis",
   "key": {
-    "n": {
-      "tag": "c:ingots/netherite"
-    },
-    "u": {
-      "item": "exmachinis:diamond_upgrade"
-    }
+    "n": "#c:ingots/netherite",
+    "u": "exmachinis:diamond_upgrade"
   },
   "pattern": [
     "nun",

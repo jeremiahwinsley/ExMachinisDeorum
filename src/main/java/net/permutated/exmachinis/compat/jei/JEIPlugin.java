@@ -4,12 +4,13 @@ import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.helpers.IGuiHelper;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
+import net.permutated.exmachinis.ExMachinis;
 import net.permutated.exmachinis.ModRegistry;
 import net.permutated.exmachinis.compat.jei.category.CompactingCategory;
 import net.permutated.exmachinis.recipes.CompactingRecipe;
@@ -26,7 +27,8 @@ import static net.permutated.exmachinis.util.TranslationKey.translateJei;
 @SuppressWarnings("unused")
 public class JEIPlugin implements IModPlugin {
 
-    public ResourceLocation getPluginUid() {
+    @Override
+    public Identifier getPluginUid() {
         return ResourceUtil.prefix("jei_plugin");
     }
 
@@ -38,19 +40,19 @@ public class JEIPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        registration.addRecipeCatalyst(new ItemStack(ModRegistry.FLUX_COMPACTOR_BLOCK.get()), CompactingCategory.RECIPE_TYPE);
+        registration.addCraftingStation(CompactingCategory.RECIPE_TYPE, new ItemStack(ModRegistry.FLUX_COMPACTOR_BLOCK.get()));
 
         try {
             // can't AT another mod, so hacks it is
             Field hammer = ExDeorumJeiPlugin.class.getDeclaredField("HAMMER");
             hammer.setAccessible(true);
-            registration.addRecipeCatalyst(new ItemStack(ModRegistry.FLUX_HAMMER_BLOCK.get()), (RecipeType<?>) hammer.get(null));
+            registration.addCraftingStation((IRecipeType<?>) hammer.get(null), new ItemStack(ModRegistry.FLUX_HAMMER_BLOCK.get()));
 
             Field sieve = ExDeorumJeiPlugin.class.getDeclaredField("SIEVE");
             sieve.setAccessible(true);
-            registration.addRecipeCatalyst(new ItemStack(ModRegistry.FLUX_SIEVE_BLOCK.get()), (RecipeType<?>) sieve.get(null));
-        } catch (ReflectiveOperationException e) {
-            // do nothing
+            registration.addCraftingStation((IRecipeType<?>) sieve.get(null), new ItemStack(ModRegistry.FLUX_SIEVE_BLOCK.get()));
+        } catch (ReflectiveOperationException | ClassCastException e) {
+            ExMachinis.LOGGER.warn("Could not add Ex Deorum JEI catalysts", e);
         }
     }
 

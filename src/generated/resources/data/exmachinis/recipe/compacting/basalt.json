@@ -1,16 +1,14 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:mod_loaded",
-      "modid": "minecraft"
+      "type": "neoforge:registered",
+      "value": "exdeorum:basalt_pebble"
     }
   ],
   "type": "exmachinis:compacting",
   "input": {
     "count": 4,
-    "ingredient": {
-      "item": "exdeorum:basalt_pebble"
-    }
+    "ingredient": "exdeorum:basalt_pebble"
   },
   "output": {
     "count": 1,

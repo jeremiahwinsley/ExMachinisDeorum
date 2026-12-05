@@ -1,13 +1,10 @@
 package net.permutated.exmachinis.machines.sieve;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -31,18 +28,15 @@ import net.permutated.exmachinis.machines.base.AbstractMachineBlock;
 import net.permutated.exmachinis.machines.base.AbstractMachineMenu;
 import net.permutated.exmachinis.machines.base.AbstractMachineTile;
 
-import javax.annotation.Nullable;
-import java.util.List;
-
-import static net.permutated.exmachinis.util.TranslationKey.translateTooltip;
+import org.jetbrains.annotations.Nullable;
 
 public class FluxSieveBlock extends AbstractMachineBlock implements SimpleWaterloggedBlock {
 
     private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 15, 14);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
-    public FluxSieveBlock() {
-        super();
+    public FluxSieveBlock(Properties properties) {
+        super(properties);
         this.registerDefaultState(this.defaultBlockState().setValue(WATERLOGGED, Boolean.FALSE));
     }
 
@@ -90,16 +84,9 @@ public class FluxSieveBlock extends AbstractMachineBlock implements SimpleWaterl
         return FluxSieveMenu::new;
     }
 
-
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, context, tooltip, tooltipFlag);
-        tooltip.add(translateTooltip("sieve1"));
-    }
-
-    @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (!level.isClientSide) {
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if (!level.isClientSide()) {
             BlockEntity tileEntity = level.getBlockEntity(pos);
 
             if (tileEntity instanceof FluxSieveTile machineTile) {
@@ -111,14 +98,14 @@ public class FluxSieveBlock extends AbstractMachineBlock implements SimpleWaterl
                             // We are in creative, and the contents of the slot is different than what's in hand.
                             // Replace whatever mesh is in the machine with the stack in hand.
                             machineTile.getUpgradeStackHandler().setStackInSlot(1, stackInHand.copyWithCount(1));
-                            return ItemInteractionResult.SUCCESS;
+                            return InteractionResult.SUCCESS;
                         }
                     } else if (inSlot.isEmpty()) { // no mesh in machine, move the whole stack
                         ItemStack result = machineTile.getUpgradeStackHandler().insertItem(1, stackInHand, true);
                         if (result.getCount() < stackInHand.getCount()) { // at least one item was inserted
                             ItemStack actual = machineTile.getUpgradeStackHandler().insertItem(1, stackInHand, false);
                             player.setItemInHand(hand, actual);
-                            return ItemInteractionResult.SUCCESS;
+                            return InteractionResult.SUCCESS;
                         }
                     }
                 }

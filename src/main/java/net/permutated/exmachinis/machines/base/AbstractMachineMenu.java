@@ -24,7 +24,7 @@ import net.permutated.exmachinis.items.ComparatorUpgradeItem;
 import net.permutated.exmachinis.items.UpgradeItem;
 import net.permutated.exmachinis.util.WorkStatus;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import java.util.function.IntConsumer;
 import java.util.function.IntSupplier;
 import java.util.function.Predicate;
@@ -51,7 +51,7 @@ public abstract class AbstractMachineMenu extends AbstractContainerMenu {
         }
 
         BlockPos pos = buf.readBlockPos();
-        Level level = playerInventory.player.getCommandSenderWorld();
+        Level level = playerInventory.player.level();
         if (level instanceof ServerLevel serverLevel) { // server-side
             this.containerLevelAccess = ContainerLevelAccess.create(level, pos);
             BlockEntity blockEntity = serverLevel.getBlockEntity(pos);

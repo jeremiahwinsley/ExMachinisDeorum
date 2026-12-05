@@ -2,13 +2,11 @@ package net.permutated.exmachinis.machines.hammer;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -16,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -27,13 +25,10 @@ import net.permutated.exmachinis.machines.base.AbstractMachineBlock;
 import net.permutated.exmachinis.machines.base.AbstractMachineMenu;
 import net.permutated.exmachinis.machines.base.AbstractMachineTile;
 import net.permutated.exmachinis.util.BlockUtil;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import java.util.EnumMap;
-import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
-
-import static net.permutated.exmachinis.util.TranslationKey.translateTooltip;
 
 public class FluxHammerBlock extends AbstractMachineBlock {
 
@@ -58,11 +53,11 @@ public class FluxHammerBlock extends AbstractMachineBlock {
         });
     }
 
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty HOPPER = BooleanProperty.create("hopper");
 
-    public FluxHammerBlock() {
-        super();
+    public FluxHammerBlock(Properties properties) {
+        super(properties);
         this.registerDefaultState(this.defaultBlockState()
             .setValue(FACING, Direction.NORTH)
             .setValue(OUTPUT, Direction.NORTH)
@@ -100,7 +95,7 @@ public class FluxHammerBlock extends AbstractMachineBlock {
 
     @Override
     @SuppressWarnings("java:S1874") // mojang deprecated
-    public BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos pos, BlockPos facingPos) {
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
         if (facing.equals(Direction.UP)) {
             var current = state.getValue(HOPPER);
             if (facingState.isAir() && Boolean.TRUE.equals(current)) {
@@ -128,12 +123,5 @@ public class FluxHammerBlock extends AbstractMachineBlock {
     @Override
     public IContainerFactory<AbstractMachineMenu> containerFactory() {
         return FluxHammerMenu::new;
-    }
-
-
-    @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, context, tooltip, tooltipFlag);
-        tooltip.add(translateTooltip("hammer1"));
     }
 }

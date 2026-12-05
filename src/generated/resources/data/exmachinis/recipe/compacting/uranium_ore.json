@@ -3,14 +3,20 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "alltheores"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "exdeorum:uranium_ore_chunk"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "alltheores:uranium_ore"
     }
   ],
   "type": "exmachinis:compacting",
   "input": {
     "count": 4,
-    "ingredient": {
-      "item": "exdeorum:uranium_ore_chunk"
-    }
+    "ingredient": "exdeorum:uranium_ore_chunk"
   },
   "output": {
     "count": 1,

@@ -87,8 +87,8 @@ description='''${mod_description}'''
 
 [[dependencies.${mod_id}]]
     modId="exdeorum"
-    mandatory=true
-    versionRange="#{exdeorum_version_range}"
+    type="required"
+    versionRange="${exdeorum_version_range}"
     ordering="NONE"
     side="BOTH"
 

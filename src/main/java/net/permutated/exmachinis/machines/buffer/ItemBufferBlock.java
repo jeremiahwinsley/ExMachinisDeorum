@@ -15,6 +15,10 @@ import net.permutated.exmachinis.machines.base.AbstractMachineTile;
 import org.jetbrains.annotations.Nullable;
 
 public class ItemBufferBlock extends AbstractMachineBlock {
+    public ItemBufferBlock(Properties properties) {
+        super(properties);
+    }
+
     @Override
     public IContainerFactory<AbstractMachineMenu> containerFactory() {
         return ItemBufferMenu::new;
@@ -33,13 +37,13 @@ public class ItemBufferBlock extends AbstractMachineBlock {
 
     @Override
     @SuppressWarnings("java:S1874") // deprecated method from super class
-    public boolean isSignalSource(BlockState state) {
+    protected boolean isSignalSource(BlockState state) {
         return true;
     }
 
     @Override
     @SuppressWarnings("java:S1874") // deprecated method from super class
-    public int getSignal(BlockState state, BlockGetter getter, BlockPos blockPos, Direction direction) {
+    protected int getSignal(BlockState state, BlockGetter getter, BlockPos blockPos, Direction direction) {
         BlockEntity entity = getter.getBlockEntity(blockPos);
         if (entity instanceof ItemBufferTile tile) {
             int redstoneLevel = tile.getRedstoneLevel();

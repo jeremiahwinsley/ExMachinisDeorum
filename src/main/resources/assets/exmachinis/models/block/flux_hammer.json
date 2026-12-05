@@ -1,7 +1,6 @@
 {
 	"credit": "Made with Blockbench",
 	"parent": "minecraft:block/block",
-	"render_type": "cutout_mipped",
 	"ambientocclusion": false,
 	"textures": {
 		"0": "exmachinis:block/auto_hammer_hopper",

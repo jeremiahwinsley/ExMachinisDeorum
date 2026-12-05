@@ -3,18 +3,10 @@
   "category": "misc",
   "group": "exmachinis",
   "key": {
-    "c": {
-      "tag": "c:chests/wooden"
-    },
-    "h": {
-      "item": "minecraft:hopper"
-    },
-    "i": {
-      "tag": "c:ingots/iron"
-    },
-    "r": {
-      "tag": "c:dusts/redstone"
-    }
+    "c": "#c:chests/wooden",
+    "h": "minecraft:hopper",
+    "i": "#c:ingots/iron",
+    "r": "#c:dusts/redstone"
   },
   "pattern": [
     "iri",

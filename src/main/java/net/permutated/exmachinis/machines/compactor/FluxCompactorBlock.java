@@ -1,10 +1,6 @@
 package net.permutated.exmachinis.machines.compactor;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -14,12 +10,13 @@ import net.permutated.exmachinis.machines.base.AbstractMachineBlock;
 import net.permutated.exmachinis.machines.base.AbstractMachineMenu;
 import net.permutated.exmachinis.machines.base.AbstractMachineTile;
 
-import javax.annotation.Nullable;
-import java.util.List;
-
-import static net.permutated.exmachinis.util.TranslationKey.translateTooltip;
+import org.jetbrains.annotations.Nullable;
 
 public class FluxCompactorBlock extends AbstractMachineBlock {
+    public FluxCompactorBlock(Properties properties) {
+        super(properties);
+    }
+
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
@@ -34,11 +31,4 @@ public class FluxCompactorBlock extends AbstractMachineBlock {
     @Override
     public IContainerFactory<AbstractMachineMenu> containerFactory() {
         return FluxCompactorMenu::new;
-    }
-
-    @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, context, tooltip, tooltipFlag);
-        tooltip.add(translateTooltip("compactor1"));
-    }
-}
+    }}

@@ -5,7 +5,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.permutated.exmachinis.ModRegistry;
@@ -42,7 +41,7 @@ public class FluxCompactorTile extends AbstractMachineTile {
             Direction output = getBlockState().getValue(AbstractMachineBlock.OUTPUT);
             BlockPos outPos = getBlockPos().relative(output);
 
-            IItemHandler itemHandler = level.getCapability(Capabilities.ItemHandler.BLOCK, outPos, output.getOpposite());
+            IItemHandler itemHandler = getNeighbourItemHandler(outPos, output.getOpposite());
             if (itemHandler == null || itemHandler.getSlots() == 0) {
                 workStatus = WorkStatus.MISSING_INVENTORY;
                 return;
