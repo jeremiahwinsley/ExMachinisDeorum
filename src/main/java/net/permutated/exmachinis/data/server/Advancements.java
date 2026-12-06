@@ -5,18 +5,17 @@ import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.DisplayInfo;
-import net.minecraft.advancements.critereon.InventoryChangeTrigger;
-import net.minecraft.advancements.critereon.ItemPredicate;
+import net.minecraft.advancements.criterion.InventoryChangeTrigger;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
-import net.neoforged.neoforge.common.data.AdvancementProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.minecraft.data.advancements.AdvancementSubProvider;
+import net.minecraft.core.ClientAsset;
 import net.permutated.exmachinis.ExMachinis;
 import net.permutated.exmachinis.ModRegistry;
 import net.permutated.exmachinis.util.Constants;
@@ -29,16 +28,16 @@ import java.util.function.Supplier;
 
 import static net.permutated.exmachinis.util.TranslationKey.translateAdvancement;
 
-public class Advancements implements AdvancementProvider.AdvancementGenerator {
+public class Advancements implements AdvancementSubProvider {
 
     @Override
-    public void generate(HolderLookup.Provider provider, Consumer<AdvancementHolder> consumer, ExistingFileHelper existingFileHelper) {
+    public void generate(HolderLookup.Provider provider, Consumer<AdvancementHolder> consumer) {
         var root = new Advancement.Builder()
             .display(displayInfo(
                 ModRegistry.FLUX_SIEVE_ITEM.get(),
                 translateAdvancement("root"),
                 translateAdvancement("root.desc"),
-                Optional.of(ResourceLocation.withDefaultNamespace("textures/gui/advancements/backgrounds/stone.png")),
+                Optional.of(new ClientAsset.ResourceTexture(Identifier.withDefaultNamespace("gui/advancements/backgrounds/stone"))),
                 AdvancementType.TASK,
                 false,
                 false,
@@ -73,7 +72,7 @@ public class Advancements implements AdvancementProvider.AdvancementGenerator {
     }
 
     private Criterion<InventoryChangeTrigger.TriggerInstance> hasItem(ItemLike item) {
-        return InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(item).build());
+        return InventoryChangeTrigger.TriggerInstance.hasItems(item);
     }
 
     private DisplayInfo displayItem(Supplier<? extends Item> item, String translationKey) {
@@ -84,7 +83,7 @@ public class Advancements implements AdvancementProvider.AdvancementGenerator {
     }
 
     @SuppressWarnings("java:S107") // arguments needed for returned class
-    private DisplayInfo displayInfo(ItemLike title, Component description, Component icon, Optional<ResourceLocation> background, AdvancementType frame, boolean showToast, boolean announceChat, boolean hidden) {
-        return new DisplayInfo(new ItemStack(title.asItem()), description, icon, background, frame, showToast, announceChat, hidden);
+    private DisplayInfo displayInfo(ItemLike title, Component description, Component icon, Optional<ClientAsset.ResourceTexture> background, AdvancementType frame, boolean showToast, boolean announceChat, boolean hidden) {
+        return new DisplayInfo(new ItemStackTemplate(title.asItem()), description, icon, background, frame, showToast, announceChat, hidden);
     }
 }

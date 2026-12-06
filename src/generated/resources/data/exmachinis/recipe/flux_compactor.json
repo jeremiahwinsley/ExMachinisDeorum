@@ -3,18 +3,10 @@
   "category": "misc",
   "group": "exmachinis",
   "key": {
-    "c": {
-      "item": "minecraft:comparator"
-    },
-    "h": {
-      "item": "minecraft:hopper"
-    },
-    "i": {
-      "tag": "c:storage_blocks/iron"
-    },
-    "p": {
-      "item": "minecraft:piston"
-    }
+    "c": "minecraft:comparator",
+    "h": "minecraft:hopper",
+    "i": "#c:storage_blocks/iron",
+    "p": "minecraft:piston"
   },
   "pattern": [
     "ipi",
@@ -22,7 +14,6 @@
     "ihi"
   ],
   "result": {
-    "count": 1,
     "id": "exmachinis:flux_compactor"
   }
 }

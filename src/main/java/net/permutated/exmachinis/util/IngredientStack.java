@@ -12,7 +12,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 
 public record IngredientStack(Ingredient ingredient, int count) {
     public static final Codec<IngredientStack> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-        Ingredient.CODEC_NONEMPTY.fieldOf(Constants.JSON.INGREDIENT).forGetter(IngredientStack::ingredient),
+        Ingredient.CODEC.fieldOf(Constants.JSON.INGREDIENT).forGetter(IngredientStack::ingredient),
         ExtraCodecs.intRange(1, 99).fieldOf(Constants.JSON.COUNT).orElse(1).forGetter(IngredientStack::count)
     ).apply(instance, IngredientStack::new));
 
@@ -26,7 +26,8 @@ public record IngredientStack(Ingredient ingredient, int count) {
         return itemStack.getCount() >= count && ingredient.test(itemStack);
     }
 
+    @SuppressWarnings("deprecation")
     public boolean test(Item item) {
-        return ingredient.test(item.getDefaultInstance());
+        return ingredient.items().anyMatch(holder -> holder.value() == item);
     }
 }

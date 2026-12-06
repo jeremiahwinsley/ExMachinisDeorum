@@ -17,7 +17,6 @@
       "translate": "advancement.exmachinis.diamond_upgrade.desc"
     },
     "icon": {
-      "count": 1,
       "id": "exmachinis:diamond_upgrade"
     },
     "title": {

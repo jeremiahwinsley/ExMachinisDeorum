@@ -3,18 +3,10 @@
   "category": "misc",
   "group": "exmachinis",
   "key": {
-    "b": {
-      "item": "minecraft:iron_bars"
-    },
-    "h": {
-      "item": "minecraft:hopper"
-    },
-    "i": {
-      "tag": "c:storage_blocks/iron"
-    },
-    "s": {
-      "tag": "exmachinis:sieves"
-    }
+    "b": "minecraft:iron_bars",
+    "h": "minecraft:hopper",
+    "i": "#c:storage_blocks/iron",
+    "s": "#exmachinis:sieves"
   },
   "pattern": [
     "bbb",
@@ -22,7 +14,6 @@
     "ihi"
   ],
   "result": {
-    "count": 1,
     "id": "exmachinis:flux_sieve"
   }
 }

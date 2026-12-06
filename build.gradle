@@ -1,7 +1,8 @@
 plugins {
     id 'java-library'
+    id 'idea'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '1.0.21'
+    id 'net.neoforged.moddev' version '2.0.148'
     id 'org.gradle.crypto.checksum' version '1.4.0'
 }
 
@@ -17,25 +18,17 @@ tasks.named('wrapper', Wrapper).configure {
 version = mod_version
 group = mod_group_id
 
-repositories {
-    mavenLocal()
-}
 
 base {
     archivesName = "${mod_id}-deorum-${minecraft_version}"
 }
 
-// Mojang ships Java 21 to end users starting in 1.20.5, so mods should target Java 21.
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 neoForge {
     // Specify the version of NeoForge to use.
     version = project.neo_version
 
-    parchment {
-        mappingsVersion = project.parchment_mappings_version
-        minecraftVersion = project.parchment_minecraft_version
-    }
 
     // This line is optional. Access Transformers are automatically detected
     // accessTransformers = project.files('src/main/resources/META-INF/accesstransformer.cfg')
@@ -65,13 +58,13 @@ neoForge {
         }
 
         data {
-            data()
+            clientData()
 
             // example of overriding the workingDirectory set in configureEach above, uncomment if you want to use it
             // gameDirectory = project.file('run-data')
 
             // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+            programArguments.addAll '--mod', project.mod_id, '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
 
         // applies to all the run configs above
@@ -114,54 +107,33 @@ configurations {
 
 repositories {
     exclusiveContent {
-        forRepository {
-            maven {
-                name "Modrinth"
-                url "https://api.modrinth.com/maven"
-            }
-        }
-        filter {
-            includeGroup "maven.modrinth"
-        }
+        forRepository { maven { url = 'https://www.cursemaven.com' } }
+        filter { includeModule 'curse.maven', 'ato-405593' }
     }
     exclusiveContent {
         forRepository {
-            maven {
-                name "CurseMaven"
-                url "https://www.cursemaven.com"
-            }
+            maven { url = 'https://api.modrinth.com/maven' }
         }
-        filter {
-            includeGroup "curse.maven"
-        }
+        filter { includeModule 'maven.modrinth', 'ex-deorum' }
     }
-    exclusiveContent {
-        forRepository {
-            maven {
-                name = 'ModKit'
-                url 'https://jitpack.io'
-                content { includeGroup 'com.github.thedarkcolour' }
-            }
-        }
-        filter {
-            includeGroup "com.github.thedarkcolour"
+    maven {
+        name = 'jei'
+        url = 'https://maven.blamejared.com/'
+        content {
+            includeGroup "mezz.jei"
+            includeGroup "net.mezzdev.config"
         }
     }
 }
 
 dependencies {
-    runtimeOnly "curse.maven:jade-324717:5846105"
-    runtimeOnly "curse.maven:pipez-443900:5757713"
-    runtimeOnly "curse.maven:cobblegen-galore-1108467:5830628"
-    runtimeOnly "curse.maven:storage-drawers-223852:5840297"
-    runtimeOnly "curse.maven:powah-rearchitected-633483:5735677"
-    runtimeOnly "curse.maven:cloth-config-348521:5729127"
+    // Datagen looks up the optional ore outputs in the live item registry.
+    localRuntime 'curse.maven:ato-405593:8023670'
+    // JEI OPTIONAL
+    compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
 
-    implementation "curse.maven:jei-238222:5846880"
-    implementation "curse.maven:ato-405593:5735707"
-
-    implementation "curse.maven:ex-deorum-901420:8322037"
-    runtimeOnly 'com.github.thedarkcolour:ModKit:81a0889b26'
+    implementation "maven.modrinth:ex-deorum:udQ4yulx"
+    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

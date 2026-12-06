@@ -7,9 +7,9 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
@@ -19,7 +19,6 @@ import net.permutated.exmachinis.recipes.CompactingRecipe;
 import net.permutated.exmachinis.util.Constants;
 import net.permutated.exmachinis.util.TranslationKey;
 
-import java.util.Arrays;
 import java.util.List;
 
 public class CompactingCategory implements IRecipeCategory<CompactingRecipe> {
@@ -28,10 +27,10 @@ public class CompactingCategory implements IRecipeCategory<CompactingRecipe> {
     private final MutableComponent title;
     private final IGuiHelper guiHelper;
 
-    public static final RecipeType<CompactingRecipe> RECIPE_TYPE = RecipeType.create(ExMachinis.MODID, Constants.COMPACTING, CompactingRecipe.class);
+    public static final IRecipeType<CompactingRecipe> RECIPE_TYPE = IRecipeType.create(ExMachinis.MODID, Constants.COMPACTING, CompactingRecipe.class);
 
     public CompactingCategory(final IGuiHelper guiHelper) {
-        icon = guiHelper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(ModRegistry.FLUX_COMPACTOR_BLOCK.get()));
+        icon = guiHelper.createDrawableItemStack(new ItemStack(ModRegistry.FLUX_COMPACTOR_BLOCK.get()));
         title = Component.translatable(TranslationKey.jei(Constants.COMPACTING));
         this.guiHelper = guiHelper;
     }
@@ -47,7 +46,7 @@ public class CompactingCategory implements IRecipeCategory<CompactingRecipe> {
     }
 
     @Override
-    public void draw(CompactingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
+    public void draw(CompactingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor guiGraphics, double mouseX, double mouseY) {
         guiHelper.getSlotDrawable().draw(guiGraphics, 0, 4);
         guiHelper.getRecipeArrow().draw(guiGraphics, 25, 5);
         guiHelper.getOutputSlot().draw(guiGraphics, 56, 0);
@@ -64,14 +63,15 @@ public class CompactingCategory implements IRecipeCategory<CompactingRecipe> {
     }
 
     @Override
-    public RecipeType<CompactingRecipe> getRecipeType() {
+    public IRecipeType<CompactingRecipe> getRecipeType() {
         return RECIPE_TYPE;
     }
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, CompactingRecipe recipe, IFocusGroup focuses) {
-        List<ItemStack> inputs = Arrays.stream(recipe.getIngredient().ingredient().getItems())
-            .map(stack -> stack.copyWithCount(recipe.getIngredient().count()))
+        @SuppressWarnings("deprecation")
+        List<ItemStack> inputs = recipe.getIngredient().ingredient().items()
+            .map(holder -> new ItemStack(holder, recipe.getIngredient().count()))
             .toList();
 
         builder.addSlot(RecipeIngredientRole.INPUT, 1, 5)

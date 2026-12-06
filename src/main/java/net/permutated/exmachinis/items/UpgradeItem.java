@@ -6,9 +6,10 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.permutated.exmachinis.ConfigHolder;
 
-import java.util.List;
+import java.util.function.Consumer;
 
 import static net.permutated.exmachinis.util.TranslationKey.translateTooltip;
 
@@ -25,6 +26,10 @@ public class UpgradeItem extends Item {
             this.stackSize = stackSize;
         }
 
+        public int getStackSize() {
+            return stackSize;
+        }
+
         public int getItemsProcessed(int stackCount) {
             return switch (this) {
                 case GOLD -> 1 << stackCount;
@@ -34,8 +39,8 @@ public class UpgradeItem extends Item {
         }
     }
 
-    public UpgradeItem(Tier tier) {
-        super(new Properties().stacksTo(tier.stackSize).setNoRepair());
+    public UpgradeItem(Properties properties, Tier tier) {
+        super(properties);
         this.tier = tier;
     }
 
@@ -46,8 +51,9 @@ public class UpgradeItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, context, tooltip, tooltipFlag);
+    @SuppressWarnings("deprecation")
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag tooltipFlag) {
+        super.appendHoverText(stack, context, display, tooltip, tooltipFlag);
 
         // Items Processed: 2/4/8
         // RF cost per block: 1280
@@ -90,10 +96,10 @@ public class UpgradeItem extends Item {
             }
         }
 
-        tooltip.add(translateTooltip("stackSize", stackSize).withStyle(ChatFormatting.GRAY));
-        tooltip.add(translateTooltip("itemsProcessed", itemsProcessed).withStyle(ChatFormatting.GRAY));
-        tooltip.add(translateTooltip("energyPerTick", energyPerTick).withStyle(ChatFormatting.GRAY));
-        tooltip.add(translateTooltip("costPerBlock", cost).withStyle(ChatFormatting.GRAY));
-        tooltip.add(translateTooltip("processingTime", time).withStyle(ChatFormatting.GRAY));
+        tooltip.accept(translateTooltip("stackSize", stackSize).withStyle(ChatFormatting.GRAY));
+        tooltip.accept(translateTooltip("itemsProcessed", itemsProcessed).withStyle(ChatFormatting.GRAY));
+        tooltip.accept(translateTooltip("energyPerTick", energyPerTick).withStyle(ChatFormatting.GRAY));
+        tooltip.accept(translateTooltip("costPerBlock", cost).withStyle(ChatFormatting.GRAY));
+        tooltip.accept(translateTooltip("processingTime", time).withStyle(ChatFormatting.GRAY));
     }
 }

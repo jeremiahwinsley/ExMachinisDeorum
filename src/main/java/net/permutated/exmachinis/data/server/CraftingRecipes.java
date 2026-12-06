@@ -1,6 +1,7 @@
 package net.permutated.exmachinis.data.server;
 
-import net.allthemods.alltheores.blocks.BlockList;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -8,7 +9,6 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
@@ -18,23 +18,23 @@ import net.permutated.exmachinis.data.builders.CompactingRecipeBuilder;
 import thedarkcolour.exdeorum.registry.EItems;
 
 import java.util.Map;
-import java.util.Objects;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class CraftingRecipes extends RecipeProvider {
-    public CraftingRecipes(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> provider) {
-        super(packOutput, provider);
+    public CraftingRecipes(HolderLookup.Provider registries, RecipeOutput output) {
+        super(registries, output);
     }
 
     private ShapedRecipeBuilder shaped(ItemLike provider) {
-        return ShapedRecipeBuilder.shaped(RecipeCategory.MISC, provider)
+        return shaped(RecipeCategory.MISC, provider)
             .group(ExMachinis.MODID);
     }
 
     @Override
-    protected void buildRecipes(RecipeOutput consumer) {
-        buildCraftingRecipes(consumer);
-        buildCompactingRecipes(consumer);
+    protected void buildRecipes() {
+        buildCraftingRecipes(output);
+        buildCompactingRecipes(output);
     }
 
     protected void buildCraftingRecipes(RecipeOutput consumer) {
@@ -125,34 +125,18 @@ public class CraftingRecipes extends RecipeProvider {
     }
 
     protected void buildCompactingRecipes(RecipeOutput consumer) {
-        CompactingRecipeBuilder.builder(Objects.requireNonNull(Items.IRON_ORE))
-            .setInput(Ingredient.of(EItems.IRON_ORE_CHUNK.get()), 4)
-            .build(consumer);
+        CompactingRecipeBuilder.save(consumer, EItems.IRON_ORE_CHUNK.get(), Items.IRON_ORE);
 
-        CompactingRecipeBuilder.builder(Objects.requireNonNull(Items.GOLD_ORE))
-            .setInput(Ingredient.of(EItems.GOLD_ORE_CHUNK.get()), 4)
-            .build(consumer);
+        CompactingRecipeBuilder.save(consumer, EItems.GOLD_ORE_CHUNK.get(), Items.GOLD_ORE);
 
-        CompactingRecipeBuilder.builder(Objects.requireNonNull(Items.COPPER_ORE))
-            .setInput(Ingredient.of(EItems.COPPER_ORE_CHUNK.get()), 4)
-            .build(consumer);
+        CompactingRecipeBuilder.save(consumer, EItems.COPPER_ORE_CHUNK.get(), Items.COPPER_ORE);
 
-        var oreMap = Map.ofEntries(
-            Map.entry(BlockList.LEAD_ORE_ITEM, EItems.LEAD_ORE_CHUNK),
-            Map.entry(BlockList.NICKEL_ORE_ITEM, EItems.NICKEL_ORE_CHUNK),
-            Map.entry(BlockList.SILVER_ORE_ITEM, EItems.SILVER_ORE_CHUNK),
-            Map.entry(BlockList.TIN_ORE_ITEM, EItems.TIN_ORE_CHUNK),
-            Map.entry(BlockList.ALUMINUM_ORE_ITEM, EItems.ALUMINUM_ORE_CHUNK),
-            Map.entry(BlockList.PLATINUM_ORE_ITEM, EItems.PLATINUM_ORE_CHUNK),
-            Map.entry(BlockList.URANIUM_ORE_ITEM, EItems.URANIUM_ORE_CHUNK),
-            Map.entry(BlockList.ZINC_ORE_ITEM, EItems.ZINC_ORE_CHUNK),
-            Map.entry(BlockList.IRIDIUM_ORE_ITEM, EItems.IRIDIUM_ORE_CHUNK),
-            Map.entry(BlockList.OSMIUM_ORE_ITEM, EItems.OSMIUM_ORE_CHUNK)
-        );
-
-        oreMap.forEach((ore, chunk) -> CompactingRecipeBuilder.builder(ore)
-            .setInput(chunk, 4)
-            .build(consumer));
+        for (String metal : List.of("lead", "nickel", "silver", "tin", "aluminum",
+                "platinum", "uranium", "zinc", "iridium", "osmium")) {
+            var ore = BuiltInRegistries.ITEM.get(Identifier.fromNamespaceAndPath("alltheores", metal + "_ore")).orElseThrow();
+            var chunk = BuiltInRegistries.ITEM.get(Identifier.fromNamespaceAndPath("exdeorum", metal + "_ore_chunk")).orElseThrow();
+            CompactingRecipeBuilder.save(consumer, chunk.value(), ore.value());
+        }
 
         var pebbleMap = Map.ofEntries(
             Map.entry(Blocks.ANDESITE, EItems.ANDESITE_PEBBLE.get()),
@@ -166,9 +150,22 @@ public class CraftingRecipes extends RecipeProvider {
             Map.entry(Blocks.TUFF, EItems.TUFF_PEBBLE.get())
         );
 
-        pebbleMap.forEach((block, pebble) -> CompactingRecipeBuilder.builder(block.asItem())
-            .setInput(Ingredient.of(pebble), 4)
-            .build(consumer));
+        pebbleMap.forEach((block, pebble) -> CompactingRecipeBuilder.save(consumer, pebble, block.asItem()));
     }
 
+    public static class Runner extends RecipeProvider.Runner {
+        public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+            super(output, registries);
+        }
+
+        @Override
+        protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
+            return new CraftingRecipes(registries, output);
+        }
+
+        @Override
+        public String getName() {
+            return "Ex Machinis recipes";
+        }
+    }
 }

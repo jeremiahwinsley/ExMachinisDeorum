@@ -14,7 +14,10 @@ import net.permutated.exmachinis.items.ComparatorUpgradeItem;
 import net.permutated.exmachinis.machines.base.AbstractMachineBlock;
 import net.permutated.exmachinis.machines.base.AbstractMachineTile;
 import net.permutated.exmachinis.util.WorkStatus;
+import net.permutated.exmachinis.util.ItemHandlerResourceAdapter;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public class ItemBufferTile extends AbstractMachineTile {
     public ItemBufferTile(BlockPos pos, BlockState state) {
@@ -23,6 +26,9 @@ public class ItemBufferTile extends AbstractMachineTile {
             m.setListener(this::inventoryChangeListener);
         }
     }
+
+    // the buffer exposes its whole inventory, extraction included
+    protected final ItemHandlerResourceAdapter bufferResourceHandler = new ItemHandlerResourceAdapter(itemStackHandler, List.of(itemStackHandler));
 
     @Override
     protected boolean isItemValid(ItemStack stack) {
@@ -35,7 +41,7 @@ public class ItemBufferTile extends AbstractMachineTile {
     }
 
     public static void registerItemCapability(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModRegistry.ITEM_BUFFER_TILE.get(), (machine, side) -> machine.itemStackHandler);
+        event.registerBlockEntity(Capabilities.Item.BLOCK, ModRegistry.ITEM_BUFFER_TILE.get(), (machine, side) -> machine.bufferResourceHandler);
     }
 
     @Override
@@ -51,7 +57,7 @@ public class ItemBufferTile extends AbstractMachineTile {
             Direction output = getBlockState().getValue(AbstractMachineBlock.OUTPUT);
             BlockPos outPos = getBlockPos().relative(output);
 
-            IItemHandler itemHandler = level.getCapability(Capabilities.ItemHandler.BLOCK, outPos, output.getOpposite());
+            IItemHandler itemHandler = getNeighbourItemHandler(outPos, output.getOpposite());
             if (itemHandler == null || itemHandler.getSlots() == 0) {
                 workStatus = WorkStatus.MISSING_INVENTORY;
                 return;

@@ -1,19 +1,16 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:mod_loaded",
-      "modid": "minecraft"
+      "type": "neoforge:registered",
+      "value": "exdeorum:tuff_pebble"
     }
   ],
   "type": "exmachinis:compacting",
   "input": {
     "count": 4,
-    "ingredient": {
-      "item": "exdeorum:tuff_pebble"
-    }
+    "ingredient": "exdeorum:tuff_pebble"
   },
   "output": {
-    "count": 1,
     "id": "minecraft:tuff"
   }
 }

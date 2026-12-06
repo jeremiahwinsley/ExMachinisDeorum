@@ -1,19 +1,16 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:mod_loaded",
-      "modid": "minecraft"
+      "type": "neoforge:registered",
+      "value": "exdeorum:stone_pebble"
     }
   ],
   "type": "exmachinis:compacting",
   "input": {
     "count": 4,
-    "ingredient": {
-      "item": "exdeorum:stone_pebble"
-    }
+    "ingredient": "exdeorum:stone_pebble"
   },
   "output": {
-    "count": 1,
     "id": "minecraft:stone"
   }
 }

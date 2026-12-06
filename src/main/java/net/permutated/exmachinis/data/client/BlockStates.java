@@ -1,55 +1,47 @@
 package net.permutated.exmachinis.data.client;
 
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
-import net.neoforged.neoforge.client.model.generators.ModelFile;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.minecraft.world.item.BlockItem;
 import net.permutated.exmachinis.ExMachinis;
 import net.permutated.exmachinis.ModRegistry;
 import net.permutated.exmachinis.machines.hammer.FluxHammerBlock;
 import net.permutated.exmachinis.util.Constants;
 
+import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
 import static net.permutated.exmachinis.util.ResourceUtil.block;
 
-public class BlockStates extends BlockStateProvider {
-    public BlockStates(PackOutput packOutput, ExistingFileHelper fileHelper) {
-        super(packOutput, ExMachinis.MODID, fileHelper);
+public class BlockStates extends ModelProvider {
+    public BlockStates(PackOutput output) {
+        super(output, ExMachinis.MODID);
     }
 
     @Override
-    protected void registerStatesAndModels() {
-        sieveModel();
-        hammerModel();
-        compactorModel();
-        bufferModel();
-    }
+    protected void registerModels(BlockModelGenerators blocks, ItemModelGenerators items) {
+        var hammer = ModRegistry.FLUX_HAMMER_BLOCK.get();
+        var normal = block(Constants.FLUX_HAMMER);
+        var hopper = block(Constants.FLUX_HAMMER + "_hopper");
+        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(hammer)
+            .with(PropertyDispatch.initial(FluxHammerBlock.HOPPER).select(false, plainVariant(normal)).select(true, plainVariant(hopper)))
+            .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        blocks.registerSimpleItemModel(hammer, hopper);
 
-    protected void hammerModel() {
-        var hammerBlock = ModRegistry.FLUX_HAMMER_BLOCK.get();
-        ModelFile model = models().getExistingFile(block(Constants.FLUX_HAMMER));
-        ModelFile hopperModel = models().getExistingFile(block(Constants.FLUX_HAMMER.concat("_hopper")));
-        horizontalBlock(hammerBlock, blockState -> Boolean.TRUE.equals(blockState.getValue(FluxHammerBlock.HOPPER)) ? hopperModel : model);
-        simpleBlockItem(hammerBlock, hopperModel);
-    }
+        var sieve = ModRegistry.FLUX_SIEVE_BLOCK.get();
+        var model = block(Constants.FLUX_SIEVE);
+        blocks.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(sieve, plainVariant(model)));
+        blocks.registerSimpleItemModel(sieve, model);
+        blocks.createTrivialCube(ModRegistry.FLUX_COMPACTOR_BLOCK.get());
+        blocks.createTrivialCube(ModRegistry.ITEM_BUFFER_BLOCK.get());
 
-    protected void sieveModel() {
-        var sieveBlock = ModRegistry.FLUX_SIEVE_BLOCK.get();
-        ModelFile model = models().getExistingFile(block(Constants.FLUX_SIEVE));
-        simpleBlock(sieveBlock, model);
-        simpleBlockItem(sieveBlock, model);
-    }
-
-    protected void compactorModel() {
-        var compactorBlock = ModRegistry.FLUX_COMPACTOR_BLOCK.get();
-        ModelFile model = models().cubeAll(Constants.FLUX_COMPACTOR, block(Constants.FLUX_COMPACTOR));
-        simpleBlock(compactorBlock, model);
-        simpleBlockItem(compactorBlock, model);
-    }
-
-    protected void bufferModel() {
-        var bufferBlock = ModRegistry.ITEM_BUFFER_BLOCK.get();
-        ModelFile model = models().cubeAll(Constants.ITEM_BUFFER, block(Constants.ITEM_BUFFER));
-        simpleBlock(bufferBlock, model);
-        simpleBlockItem(bufferBlock, model);
+        for (var item : ModRegistry.ITEMS.getEntries()) {
+            if (!(item.get() instanceof BlockItem)) {
+                items.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM);
+            }
+        }
     }
 }
