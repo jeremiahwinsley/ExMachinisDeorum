@@ -19,7 +19,6 @@
     "ingredient": "exdeorum:uranium_ore_chunk"
   },
   "output": {
-    "count": 1,
     "id": "alltheores:uranium_ore"
   }
 }

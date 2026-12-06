@@ -19,7 +19,6 @@
     "ingredient": "exdeorum:nickel_ore_chunk"
   },
   "output": {
-    "count": 1,
     "id": "alltheores:nickel_ore"
   }
 }

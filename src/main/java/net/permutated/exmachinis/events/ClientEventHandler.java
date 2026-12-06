@@ -2,6 +2,11 @@ package net.permutated.exmachinis.events;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.permutated.exmachinis.machines.buffer.ItemBufferScreen;
+import net.permutated.exmachinis.machines.compactor.FluxCompactorScreen;
+import net.permutated.exmachinis.machines.hammer.FluxHammerScreen;
+import net.permutated.exmachinis.machines.sieve.FluxSieveScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -30,6 +35,14 @@ public class ClientEventHandler {
 
     private ClientEventHandler() {
         // nothing to do
+    }
+
+    @SubscribeEvent
+    public static void registerMenuScreens(final RegisterMenuScreensEvent event) {
+        event.register(ModRegistry.FLUX_SIEVE_MENU.get(), FluxSieveScreen::new);
+        event.register(ModRegistry.FLUX_HAMMER_MENU.get(), FluxHammerScreen::new);
+        event.register(ModRegistry.FLUX_COMPACTOR_MENU.get(), FluxCompactorScreen::new);
+        event.register(ModRegistry.ITEM_BUFFER_MENU.get(), ItemBufferScreen::new);
     }
 
     @SubscribeEvent

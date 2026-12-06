@@ -17,7 +17,6 @@
       "translate": "advancement.exmachinis.netherite_upgrade.desc"
     },
     "icon": {
-      "count": 1,
       "id": "exmachinis:netherite_upgrade"
     },
     "title": {

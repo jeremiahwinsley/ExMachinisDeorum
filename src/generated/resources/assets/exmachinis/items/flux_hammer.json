@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "exmachinis:item/flux_hammer"
+    "model": "exmachinis:block/flux_hammer_hopper"
   }
 }

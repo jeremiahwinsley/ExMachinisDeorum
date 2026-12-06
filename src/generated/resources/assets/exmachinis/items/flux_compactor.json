@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "exmachinis:item/flux_compactor"
+    "model": "exmachinis:block/flux_compactor"
   }
 }

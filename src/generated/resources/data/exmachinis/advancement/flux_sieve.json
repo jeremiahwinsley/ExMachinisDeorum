@@ -17,7 +17,6 @@
       "translate": "advancement.exmachinis.flux_sieve.desc"
     },
     "icon": {
-      "count": 1,
       "id": "exmachinis:flux_sieve"
     },
     "title": {

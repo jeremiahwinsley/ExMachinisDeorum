@@ -19,7 +19,6 @@
     "ingredient": "exdeorum:iridium_ore_chunk"
   },
   "output": {
-    "count": 1,
     "id": "alltheores:iridium_ore"
   }
 }

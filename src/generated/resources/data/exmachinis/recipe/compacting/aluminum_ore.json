@@ -19,7 +19,6 @@
     "ingredient": "exdeorum:aluminum_ore_chunk"
   },
   "output": {
-    "count": 1,
     "id": "alltheores:aluminum_ore"
   }
 }

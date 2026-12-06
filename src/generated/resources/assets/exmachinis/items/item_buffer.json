@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "exmachinis:item/item_buffer"
+    "model": "exmachinis:block/item_buffer"
   }
 }

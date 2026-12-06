@@ -19,7 +19,6 @@
     "ingredient": "exdeorum:platinum_ore_chunk"
   },
   "output": {
-    "count": 1,
     "id": "alltheores:platinum_ore"
   }
 }

@@ -11,7 +11,6 @@
     "ingredient": "exdeorum:stone_pebble"
   },
   "output": {
-    "count": 1,
     "id": "minecraft:stone"
   }
 }
